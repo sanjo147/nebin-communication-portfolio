@@ -295,3 +295,22 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 400; line-height: 1.15; }
 @media (max-width: 1300px) { .ba { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; } .ba__mid { grid-column: 1 / -1; } }
 @media (max-width: 900px) { .ba .vid--portrait { max-width: none; padding: 8px; } .ba { gap: 10px; } .ba figcaption { grid-template-columns: 1fr; gap: 4px; } .ba__table { font-size: .84rem; } .ba__table th, .ba__table td { padding: 8px; } }
 @media (max-width: 900px) { .hero__reel { grid-template-columns: 1fr 1fr; } }
+
+/* closing / thank you */
+.end { position: relative; overflow: hidden; text-align: center; padding-top: 120px; padding-bottom: 56px; }
+.end::before { content: "NGS"; position: absolute; left: 50%; top: 40px; transform: translateX(-50%); font-family: var(--serif); font-size: clamp(9rem, 24vw, 20rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(200,85,61,.18); pointer-events: none; }
+.end > * { position: relative; }
+.end__kicker { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--mustard); }
+.end__title { font-family: var(--serif); font-weight: 400; font-size: clamp(3.4rem, 9vw, 7rem); line-height: 1; color: #fff; margin-top: 18px; }
+.end__title em { color: var(--terra); }
+.end__rule { width: 72px; height: 3px; background: var(--terra); margin: 36px auto 28px; }
+.end__name { font-family: var(--serif); font-size: clamp(1.8rem, 3.6vw, 2.8rem); color: #fff; }
+.end__meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 0; margin: 28px auto 0; max-width: 900px; border-top: 1px solid #2b4a41; border-bottom: 1px solid #2b4a41; }
+.end__meta div { padding: 18px 28px; border-left: 1px solid #2b4a41; }
+.end__meta div:first-child { border-left: 0; }
+.end__meta dt { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: #6f8a7f; }
+.end__meta dd { color: #f5f1e8; font-weight: 600; margin-top: 4px; }
+.end__line { margin-top: 32px; color: #a9bcb3; }
+.end .foot__small { margin-top: 48px; }
+.end .foot__small a { color: #a9bcb3; }
+@media (max-width: 900px) { .end { padding-top: 80px; } .end__meta { flex-direction: column; } .end__meta div { border-left: 0; border-top: 1px solid #2b4a41; } .end__meta div:first-child { border-top: 0; } }

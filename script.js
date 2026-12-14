@@ -1,4 +1,4 @@
-// Nebin George · Communication Portfolio
+// Nebin George Saji · Communication Portfolio
 
 // [word, pronunciation, focus, start time (s) in the recording, flagged note or null]
 const WORDS = [

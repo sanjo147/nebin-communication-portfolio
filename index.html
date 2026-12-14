@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -32,7 +32,8 @@
     <a href="#delivery"><i>04</i>Delivery by the Numbers</a>
     <a href="#pronunciation"><i>05</i>Pronunciation &amp; Speaking</a>
     <a href="#presentation"><i>06</i>Presentation Skills</a>
-    <a href="#reflection"><i>07</i>Reflection &amp; Action Plan</a>
+    <a href="#discussion"><i>07</i>Group Discussion</a>
+    <a href="#reflection"><i>08</i>Reflection &amp; Action Plan</a>
   </nav>
   <div class="side__foot">
     <div class="side__progress"><span id="progress"></span></div>
@@ -233,7 +234,7 @@
   <section class="sec sec--alt" id="presentation">
     <div class="sec__head">
       <span class="sec__num">06</span>
-      <div><p class="kicker">Section 06</p><h2>Presentation Skills</h2><p class="sec__sub">Visual communication: redesigning a badly designed deck into five clear, professional slides.</p></div>
+      <div><p class="kicker">Section 06</p><h2>Presentation Skills</h2><p class="sec__sub">Visual communication: two decks, from a five-slide redesign to a seven-slide product launch.</p></div>
     </div>
     <div class="deck">
       <div class="deck__info">
@@ -249,24 +250,65 @@
         </ol>
         <a class="btn" href="Green_Tomorrow.pptx" download>Download the deck (.pptx)</a>
       </div>
-      <div class="deck__viewer">
-        <div class="stage" id="stage" tabindex="0" aria-label="Slide viewer, use arrow keys">
-          <img id="slideImg" src="slides/slide-1.png" alt="Green Tomorrow, slide 1">
-          <button class="stage__nav stage__nav--prev" id="prev" aria-label="Previous slide">‹</button>
-          <button class="stage__nav stage__nav--next" id="next" aria-label="Next slide">›</button>
-          <button class="stage__full" id="full" aria-label="Full screen">⤢</button>
-          <span class="stage__count" id="count">1 / 5</span>
+      <div class="deck__viewer" data-dir="slides" data-total="5" data-title="Green Tomorrow">
+        <div class="stage" tabindex="0" aria-label="Green Tomorrow slide viewer, use arrow keys">
+          <img class="stage__img" src="slides/slide-1.png" alt="Green Tomorrow, slide 1">
+          <button class="stage__nav stage__nav--prev" aria-label="Previous slide">‹</button>
+          <button class="stage__nav stage__nav--next" aria-label="Next slide">›</button>
+          <button class="stage__full" aria-label="Full screen">⤢</button>
+          <span class="stage__count">1 / 5</span>
         </div>
-        <div class="strip" id="strip"></div>
+        <div class="strip"></div>
+      </div>
+    </div>
+    <div class="deck deck--second">
+      <div class="deck__info">
+        <p class="kicker">6.2 Group product presentation</p>
+        <h3 class="deck__title">RAYBUDS</h3>
+        <p>A launch deck for solar-powered wireless earbuds: “Catch the Sun. Feel the Sound.” Each of five team members presented one part.</p>
+        <ol class="deck__list">
+          <li><b>Introducing RAYBUDS</b> The product, the solar case and the team.</li>
+          <li><b>Target audience</b> Gen Z, 18–27, on the move, with battery anxiety.</li>
+          <li><b>Communication objectives</b> Awareness → interest → desire → action.</li>
+          <li><b>Key message &amp; USP</b> “Your sound, powered by sunlight.”</li>
+          <li><b>Marketing campaign</b> #CatchTheSun: reels, influencers, campus demos.</li>
+          <li><b>Brand story</b> From a low-battery moment to a sunlit idea.</li>
+          <li><b>The takeaway</b> Technology, convenience, sustainability.</li>
+        </ol>
+        <a class="btn" href="Raybuds_Presentation.pptx" download>Download the deck (.pptx)</a>
+      </div>
+      <div class="deck__viewer" data-dir="slides/raybuds" data-total="7" data-title="RAYBUDS">
+        <div class="stage" tabindex="0" aria-label="RAYBUDS slide viewer, use arrow keys">
+          <img class="stage__img" src="slides/raybuds/slide-1.png" alt="RAYBUDS, slide 1">
+          <button class="stage__nav stage__nav--prev" aria-label="Previous slide">‹</button>
+          <button class="stage__nav stage__nav--next" aria-label="Next slide">›</button>
+          <button class="stage__full" aria-label="Full screen">⤢</button>
+          <span class="stage__count">1 / 7</span>
+        </div>
+        <div class="strip"></div>
       </div>
     </div>
   </section>
 
-  <!-- ===== 07 Reflection ===== -->
-  <section class="sec" id="reflection">
+  <!-- ===== 07 Group discussion ===== -->
+  <section class="sec" id="discussion">
     <div class="sec__head">
       <span class="sec__num">07</span>
-      <div><p class="kicker">Section 07</p><h2>Reflection &amp; Action Plan</h2><p class="sec__sub">What I learned, what is still missing, and what I will do next.</p></div>
+      <div><p class="kicker">Section 07</p><h2>Group Discussion</h2><p class="sec__sub">Topic: the ₹10 lakh group discussion.</p></div>
+    </div>
+    <div class="gd">
+      <figure class="vid">
+        <video controls preload="metadata" playsinline poster="videos/group-discussion.jpg"><source src="videos/group-discussion.mp4" type="video/mp4"></video>
+        <figcaption><span class="vid__k">Topic</span><strong>₹10 Lakh Group Discussion</strong><time>12 min 22 s</time></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== 08 Reflection ===== -->
+  <section class="sec" id="reflection">
+    <div class="sec__head">
+      <span class="sec__num">08</span>
+      <div><p class="kicker">Section 08</p><h2>Reflection &amp; Action Plan</h2><p class="sec__sub">What I learned, what is still missing, and what I will do next.</p></div>
     </div>
     <div class="plan">
       <article><h4>Key learning</h4><ul><li>A senior audience wants purpose, impact, action and ownership, in that order.</li><li>A steady pace is not the same as an engaging voice.</li><li>Recording myself shows habits I never notice while speaking.</li></ul></article>

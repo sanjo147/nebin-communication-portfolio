@@ -117,38 +117,40 @@ const fillRubric = () => $$(".rubric__row").forEach((row, r) => {
   $$(".cells i", row).forEach((c, i) => setTimeout(() => c.classList.toggle("on", i < n), r * 60 + i * 40));
 });
 
-// ---- Slide viewer ----
-const TOTAL = 5;
-let slide = 1;
-const img = $("#slideImg"), count = $("#count"), strip = $("#strip"), stage = $("#stage");
-for (let i = 1; i <= TOTAL; i++) {
-  const b = document.createElement("button");
-  b.innerHTML = `<img src="slides/slide-${i}.png" alt="Slide ${i}" loading="lazy">`;
-  b.addEventListener("click", () => show(i));
-  strip.appendChild(b);
-}
-const show = (n) => {
-  slide = ((n - 1 + TOTAL) % TOTAL) + 1;
-  img.src = `slides/slide-${slide}.png`;
-  img.alt = `Green Tomorrow, slide ${slide}`;
-  count.textContent = `${slide} / ${TOTAL}`;
-  $$("button", strip).forEach((b, i) => b.classList.toggle("is-on", i + 1 === slide));
-};
-show(1);
-$("#prev").addEventListener("click", () => show(slide - 1));
-$("#next").addEventListener("click", () => show(slide + 1));
-$("#full").addEventListener("click", () => document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.());
-stage.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight") show(slide + 1);
-  if (e.key === "ArrowLeft") show(slide - 1);
-});
-let x0 = null;
-stage.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
-stage.addEventListener("touchend", (e) => {
-  if (x0 === null) return;
-  const dx = e.changedTouches[0].clientX - x0;
-  if (Math.abs(dx) > 40) show(slide + (dx < 0 ? 1 : -1));
-  x0 = null;
+// ---- Slide viewers (one per deck) ----
+$$(".deck__viewer").forEach((viewer) => {
+  const dir = viewer.dataset.dir, TOTAL = +viewer.dataset.total, title = viewer.dataset.title;
+  const img = $(".stage__img", viewer), count = $(".stage__count", viewer), strip = $(".strip", viewer), stage = $(".stage", viewer);
+  let slide = 1;
+  const show = (n) => {
+    slide = ((n - 1 + TOTAL) % TOTAL) + 1;
+    img.src = `${dir}/slide-${slide}.png`;
+    img.alt = `${title}, slide ${slide}`;
+    count.textContent = `${slide} / ${TOTAL}`;
+    $$("button", strip).forEach((b, i) => b.classList.toggle("is-on", i + 1 === slide));
+  };
+  for (let i = 1; i <= TOTAL; i++) {
+    const b = document.createElement("button");
+    b.innerHTML = `<img src="${dir}/slide-${i}.png" alt="Slide ${i}" loading="lazy">`;
+    b.addEventListener("click", () => show(i));
+    strip.appendChild(b);
+  }
+  show(1);
+  $(".stage__nav--prev", viewer).addEventListener("click", () => show(slide - 1));
+  $(".stage__nav--next", viewer).addEventListener("click", () => show(slide + 1));
+  $(".stage__full", viewer).addEventListener("click", () => document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.());
+  stage.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") show(slide + 1);
+    if (e.key === "ArrowLeft") show(slide - 1);
+  });
+  let x0 = null;
+  stage.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(slide + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
 });
 
 // ---- Sidebar: mobile toggle, current section, progress ----
